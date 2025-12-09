@@ -1,5 +1,7 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { Link, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+
+import BlogLandingPage from './BlogLandingPage';
 import HomeLayout from './Layout/HomeLayout';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
@@ -10,8 +12,15 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<HomeLayout><Home /></HomeLayout>} />
-        <Route path="/about" element={<HomeLayout><About /></HomeLayout>} />
+        <Route path="/" element={<BlogLandingPage />} />
+        <Route
+          path="/about"
+          element={
+            <HomeLayout>
+              <About />
+            </HomeLayout>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
